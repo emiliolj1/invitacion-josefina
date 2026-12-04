@@ -1,12 +1,14 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import pista from '../assets/musica-josefina.mp3'
 
-export default function Reproductor() {
-  const audioRef = useRef(null)
+export default function Reproductor({ audioRef, onControlManual }) {
   const [sonando, setSonando] = useState(false)
 
   async function alternarMusica() {
     const audio = audioRef.current
+    if (!audio) return
+
+    onControlManual()
 
     if (!audio.paused) {
       audio.pause()
@@ -25,7 +27,7 @@ export default function Reproductor() {
       <audio
         ref={audioRef}
         src={pista}
-        preload="none"
+        autoPlay
         onPlay={() => setSonando(true)}
         onPause={() => setSonando(false)}
         onEnded={() => setSonando(false)}
@@ -35,7 +37,7 @@ export default function Reproductor() {
         type="button"
         onClick={alternarMusica}
         aria-label={sonando ? 'Pausar música' : 'Reproducir música'}
-        className="fixed right-4 top-4 z-50 grid h-12 w-12 place-items-center rounded-full border border-amber-200 bg-amber-50 text-rose-900 shadow-md hover:bg-rose-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rose-800 disabled:opacity-50"
+        className="fixed right-4 top-4 z-50 grid h-12 w-12 place-items-center rounded-full border border-amber-200 bg-amber-50 text-rose-900 shadow-md hover:bg-rose-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rose-800"
       >
         {sonando ? (
           <span aria-hidden="true" className="h-3.5 w-3 border-x-[3px] border-current" />

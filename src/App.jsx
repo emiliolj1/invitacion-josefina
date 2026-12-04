@@ -1,23 +1,67 @@
+import { useRef, useState } from 'react'
 import portada from './assets/Portada.jpeg'
 import Reproductor from './components/Reproductor.jsx'
-import './App.css'
-
 
 export default function App() {
+  const [abierta, setAbierta] = useState(false)
+  const audioRef = useRef(null)
+  const usoControlMusica = useRef(false)
+
+  function abrirInvitacion() {
+    setAbierta(true)
+
+    const audio = audioRef.current
+
+    if (audio?.paused && !usoControlMusica.current) {
+      audio.play().catch((error) => {
+        console.debug('El inicio de la música requiere otro toque.', error)
+      })
+    }
+  }
+
   return (
     <main className="min-h-screen bg-rose-50 px-5 py-10 text-center">
       <p className="text-lg text-rose-700">¡Cumplo un añito!</p>
-
       <h1 className="mt-2 font-serif text-5xl text-rose-900 sm:text-7xl">
         Josefina
       </h1>
 
-      <img
-        src={portada}
-        alt="Josefina sonríe frente a la decoración de carrusel"
-        className="mx-auto mt-6 w-full max-w-sm rounded-3xl shadow-lg"
+      <div className="relative mx-auto mt-6 w-full max-w-sm overflow-hidden rounded-3xl shadow-lg">
+        <img
+          src={portada}
+          alt="Josefina sonríe frente a la decoración de carrusel"
+          aria-hidden={!abierta}
+          className="block h-auto w-full"
+        />
+
+        <div
+          aria-hidden="true"
+          className={`absolute inset-y-0 left-0 w-1/2 bg-rose-200 transition-transform duration-700 motion-reduce:transition-none ${abierta ? '-translate-x-full' : ''}`}
+        />
+        <div
+          aria-hidden="true"
+          className={`absolute inset-y-0 right-0 w-1/2 bg-rose-200 transition-transform duration-700 motion-reduce:transition-none ${abierta ? 'translate-x-full' : ''}`}
+        />
+
+        {!abierta && (
+          <div className="absolute inset-0 grid place-items-center">
+            <button
+              type="button"
+              onClick={abrirInvitacion}
+              className="rounded-full border border-amber-300 bg-amber-50 px-6 py-3 font-semibold text-rose-900 shadow-md hover:bg-white"
+            >
+              Abrir invitación
+            </button>
+          </div>
+        )}
+      </div>
+
+      <Reproductor
+        audioRef={audioRef}
+        onControlManual={() => {
+          usoControlMusica.current = true
+        }}
       />
-      <Reproductor />
     </main>
   )
 }
