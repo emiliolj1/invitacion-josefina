@@ -1,4 +1,5 @@
 import portada from './assets/Portada.jpeg'
+import Reproductor from './components/Reproductor.jsx'
 import './App.css'
 
 
@@ -16,6 +17,7 @@ export default function App() {
         alt="Josefina sonríe frente a la decoración de carrusel"
         className="mx-auto mt-6 w-full max-w-sm rounded-3xl shadow-lg"
       />
+      <Reproductor />
     </main>
   )
 }
