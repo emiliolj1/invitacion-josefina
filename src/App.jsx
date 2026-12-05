@@ -1,6 +1,11 @@
 import { useRef, useState } from 'react'
 import portada from './assets/Portada.jpeg'
 import Reproductor from './components/Reproductor.jsx'
+import DatosFestejo from './components/DatosFestejo.jsx'
+import CuentaRegresiva from './components/CuentaRegresiva.jsx'
+import Vestimenta from './components/Vestimenta.jsx'
+import Galeria from './components/Galeria.jsx'
+import Confirmacion from './components/Confirmacion.jsx'
 
 export default function App() {
   const [abierta, setAbierta] = useState(false)
@@ -55,7 +60,15 @@ export default function App() {
           </div>
         )}
       </div>
-
+      {abierta && (
+        <>
+          <DatosFestejo />
+          <CuentaRegresiva />
+          <Vestimenta />
+          <Galeria />
+          <Confirmacion />
+        </>
+      )}
       <Reproductor
         audioRef={audioRef}
         onControlManual={() => {

@@ -14,4 +14,4 @@ npm run dev
 - [x] Configurar React, Vite y Tailwind
 - [x] Crear la portada con la foto de Josefina
 - [x] Probar el reproductor de YouTube
-- [ ] Agregar el control flotante de música
+- [X] Agregar el control flotante de música

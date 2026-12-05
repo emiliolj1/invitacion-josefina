@@ -1,0 +1,41 @@
+import { evento } from '../data/evento.js'
+
+const mensaje = [
+  '¡Hola, Agus! Quiero confirmar mi asistencia al cumple de Josefina 🎠',
+  'Mi nombre es ___ y vamos ___ personas.',
+].join('\n')
+
+const enlaceWhatsApp =
+  `https://wa.me/${evento.whatsappAgustina}?text=${encodeURIComponent(mensaje)}`
+
+const fechaLimite = new Intl.DateTimeFormat('es-AR', {
+  day: 'numeric',
+  month: 'long',
+  timeZone: 'UTC',
+}).format(new Date(evento.confirmarHasta))
+
+export default function Confirmacion() {
+  return (
+    <section
+      aria-labelledby="titulo-confirmacion"
+      className="mx-auto mt-8 max-w-md rounded-3xl border border-rose-200 bg-white px-6 py-8 text-rose-900 shadow-sm"
+    >
+      <h2 id="titulo-confirmacion" className="font-serif text-3xl">
+        Confirmá tu asistencia
+      </h2>
+
+      <a
+        href={enlaceWhatsApp}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-5 inline-flex rounded-full bg-rose-900 px-6 py-3 font-semibold text-white hover:bg-rose-800"
+      >
+        Confirmar con Agustina
+      </a>
+
+      <p className="mt-3 text-sm text-rose-700">
+        Confirmá hasta el <time dateTime={evento.confirmarHasta}>{fechaLimite}</time>.
+      </p>
+    </section>
+  )
+}
