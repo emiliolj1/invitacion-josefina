@@ -44,7 +44,7 @@ export default function DatosFestejo() {
         </span>
 
         <span className="mt-2 block text-xl font-semibold">
-          {hora} h <span className="text-sm font-normal">· {anio}</span>
+          {hora} h <span className="text-sm font-normal"></span>
         </span>
       </time>
 
