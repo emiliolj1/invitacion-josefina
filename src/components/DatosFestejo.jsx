@@ -19,6 +19,13 @@ const anio = new Intl.DateTimeFormat('es-AR', {
   year: 'numeric',
 }).format(inicio)
 
+const hora = new Intl.DateTimeFormat('es-AR', {
+  ...zonaHoraria,
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23',
+}).format(inicio)
+
 export default function DatosFestejo() {
   return (
     <section
