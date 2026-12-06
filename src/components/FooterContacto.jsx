@@ -13,8 +13,13 @@ const claseEnlace ='inline-flex h-12 w-12 items-center justify-center rounded-fu
 export default function FooterContacto() {
   return (
     <footer className="border-t border-rose-200 bg-rose-100 px-5 py-8 text-center text-rose-900">
-      <h2 className="font-serif text-2xl">¿Querés una invitación como esta?</h2>
-      <p className="mt-2 text-sm">Diseño y desarrollo por {contacto.nombre}</p>
+      <h2 className="font-portada text-xl font-semibold sm:text-2xl">
+        ¿Querés una invitación como esta?
+      </h2>
+
+      <p className="mt-2 text-sm">
+        Diseño y desarrollo por <strong className="font-semibold">{contacto.nombre}</strong>
+      </p>
       <p className="mt-2 text-sm">Escribime por el medio que prefieras</p>
 
       <div className="mt-4 flex justify-center gap-3">

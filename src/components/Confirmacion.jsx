@@ -20,7 +20,7 @@ export default function Confirmacion() {
       aria-labelledby="titulo-confirmacion"
       className="mx-auto mt-8 max-w-md rounded-3xl border border-rose-200 bg-white px-6 py-8 text-rose-900 shadow-sm"
     >
-      <h2 id="titulo-confirmacion" className="font-serif text-3xl">
+      <h2 id="titulo-confirmacion" className="font-portada text-2xl font-semibold sm:text-[28px]">
         Confirmá tu asistencia
       </h2>
 
@@ -33,8 +33,11 @@ export default function Confirmacion() {
         Confirmar con Agustina
       </a>
 
-      <p className="mt-3 text-sm text-rose-700">
-        Confirmá hasta el <time dateTime={evento.confirmarHasta}>{fechaLimite}</time>.
+      <p className="mt-3 text-base text-rose-800">
+        Confirmá hasta el{' '}
+        <time dateTime={evento.confirmarHasta} className="font-semibold">
+          {fechaLimite}
+        </time>.
       </p>
     </section>
   )

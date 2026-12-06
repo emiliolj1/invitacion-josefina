@@ -36,7 +36,7 @@ export default function CuentaRegresiva() {
       aria-labelledby="titulo-cuenta-regresiva"
       className="mx-auto mt-8 max-w-md rounded-3xl bg-rose-100 px-4 py-6 text-rose-900"
     >
-      <h2 id="titulo-cuenta-regresiva" className="font-serif text-3xl">
+      <h2 id="titulo-cuenta-regresiva" className="font-portada text-2xl font-semibold">
         Falta poquito
       </h2>
 
@@ -47,7 +47,7 @@ export default function CuentaRegresiva() {
           {unidades.map(({ etiqueta, valor }) => (
             <div key={etiqueta} className="rounded-xl bg-white px-1 py-3">
               <dt className="text-xs">{etiqueta}</dt>
-              <dd className="mt-1 text-2xl font-semibold tabular-nums">
+              <dd className="mt-1 text-2xl font-semibold tabular-nums sm:text-3xl">
                 {String(valor).padStart(2, '0')}
               </dd>
             </div>

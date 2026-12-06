@@ -46,7 +46,7 @@ function terminarGesto(evento) {
       aria-labelledby="titulo-galeria"
       className="mx-auto mt-8 max-w-md rounded-3xl border border-rose-200 bg-white p-4 text-rose-900 shadow-sm sm:p-6"
     >
-      <h2 id="titulo-galeria" className="font-serif text-3xl">
+      <h2 id="titulo-galeria" className="font-portada text-2xl font-semibold sm:text-[26px]">
         Un año de Josefina
       </h2>
 
