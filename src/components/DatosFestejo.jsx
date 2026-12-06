@@ -1,5 +1,6 @@
 import { evento } from '../data/evento.js'
 
+const inicio = new Date(evento.inicio)
 const zonaHoraria = { timeZone: evento.zonaHoraria }
 
 const diaSemana = new Intl.DateTimeFormat('es-AR', {
