@@ -7,6 +7,7 @@ import Vestimenta from './components/Vestimenta.jsx'
 import Galeria from './components/Galeria.jsx'
 import Confirmacion from './components/Confirmacion.jsx'
 import FooterContacto from './components/FooterContacto.jsx'
+import { fotosGaleria, fotosConMama } from './data/fotosGaleria.js'
 
 export default function App() {
   const [abierta, setAbierta] = useState(false)
@@ -64,11 +65,41 @@ export default function App() {
         </div>
         {abierta && (
           <>
+            <section
+              aria-label="Mensaje de bienvenida"
+              className="mx-auto mt-8 max-w-md px-5 text-center leading-relaxed text-rose-900"
+            >
+              <p>
+                Un año de risas, de primeros pasos y de amor infinito. Josefina
+                cumple 1 año y queremos que seas parte de este día tan especial.
+              </p>
+
+              <p className="mt-4">
+                365 días de tenerte, 365 días de amarte.{' '}
+                <strong className="mt-1 block font-portada text-xl font-semibold">
+                  ¡Feliz 1er cumple, Josefina!
+                </strong>
+              </p>
+            </section>
+
             <DatosFestejo />
             <CuentaRegresiva />
             <Vestimenta />
-            <Galeria />
-            <Confirmacion /> 
+
+            <Galeria
+              fotos={fotosGaleria}
+              titulo="Un año de Josefina"
+              idTitulo="titulo-galeria"
+            />
+
+            <Galeria
+              fotos={fotosConMama}
+              titulo="Mi persona favorita"
+              subtitulo="Mi mamá, Agustina"
+              idTitulo="titulo-persona-favorita"
+            />
+
+            <Confirmacion />
           </>
         )}
         <Reproductor

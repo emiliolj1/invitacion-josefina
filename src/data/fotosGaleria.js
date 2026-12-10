@@ -14,8 +14,11 @@ export const fotosGaleria = [
   { src: foto3, alt: 'Josefina sonríe con un conjunto a rayas' },
   { src: foto5, alt: 'Josefina se ríe sentada en un sillón' },
   { src: foto6, alt: 'Josefina gatea frente a la decoración del carrusel' },
+  { src: foto4, alt: 'Josefina sonríe al lado de su torta de cumpleaños' },
+]
+
+export const fotosConMama = [
+  { src: foto9, alt: 'Josefina y su mamá sonríen juntas' },
   { src: foto7, alt: 'Josefina en brazos de su mamá' },
   { src: foto8, alt: 'Su mamá le da un beso a Josefina' },
-  { src: foto9, alt: 'Josefina y su mamá sonríen juntas' },
-  { src: foto4, alt: 'Josefina sonríe al lado de su torta de cumpleaños' },
 ]

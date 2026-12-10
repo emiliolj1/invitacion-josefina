@@ -24,6 +24,11 @@ export default function Confirmacion() {
         Confirmá tu asistencia
       </h2>
 
+      <p className="mx-auto mt-3 max-w-xs text-base leading-relaxed text-rose-800">
+        Me encantaría que vengas a compartir conmigo la alegría de mi primer
+        añito. ¡Te espero para celebrar juntos!
+      </p>
+
       <a
         href={enlaceWhatsApp}
         target="_blank"

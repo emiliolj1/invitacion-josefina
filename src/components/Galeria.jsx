@@ -1,12 +1,11 @@
 import { useState, useRef } from 'react'
-import { fotosGaleria } from '../data/fotosgaleria.js'
 
-const cantidad = fotosGaleria.length
 
-export default function Galeria() {
+export default function Galeria({ fotos, titulo, idTitulo, subtitulo }) {
   const [indice, setIndice] = useState(0)
   const inicioGesto = useRef(null)
-  const fotoActual = fotosGaleria[indice]
+  const cantidad = fotos.length
+  const fotoActual = fotos[indice]
 
   function cambiarFoto(paso) {
     setIndice((actual) => (actual + paso + cantidad) % cantidad)
@@ -43,12 +42,14 @@ function terminarGesto(evento) {
 
   return (
     <section
-      aria-labelledby="titulo-galeria"
+      aria-labelledby={idTitulo}
       className="mx-auto mt-8 max-w-md rounded-3xl border border-rose-200 bg-white p-4 text-rose-900 shadow-sm sm:p-6"
     >
-      <h2 id="titulo-galeria" className="font-portada text-2xl font-semibold sm:text-[26px]">
-        Un año de Josefina
+      <h2 id={idTitulo} className="font-portada text-2xl font-semibold sm:text-[26px]">
+        {titulo}
       </h2>
+
+      {subtitulo && <p className="mt-2 text-base text-rose-800">{subtitulo}</p>}
 
       <div
         className="mt-5 h-80 overflow-hidden rounded-2xl bg-rose-50 sm:h-96"
